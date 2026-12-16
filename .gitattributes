@@ -1,0 +1,5 @@
+*.png binary
+*.apk binary
+*.zip binary
+# Keep the offline HTML template byte-identical across checkouts.
+src/index.html -text

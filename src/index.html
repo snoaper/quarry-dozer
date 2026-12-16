@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#65bced"><title>Quarry Dozer</title><link rel="icon" type="image/png" href="data:image/png;base64,DOZERICON">
+<style>
+@font-face{font-family:Bungee;src:url(data:font/woff2;base64,FONTDATA) format('woff2');font-display:block}
+:root{--ink:#17283a;--size:clamp(48px,8.7vmin,78px);--edge:clamp(13px,3.15vmin,35px);--rim:clamp(3px,.49vmin,6px);--lift:clamp(4px,.77vmin,9px);--green:linear-gradient(#92e944 0%,#50ca28 48%,#36b521 49%,#3db820 95%);--shadow:#147332}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;touch-action:none}
+body,html{width:100%;height:100%;padding:0;margin:0;overflow:hidden;background:#85dfff;color:white;font-family:Bungee,sans-serif;overscroll-behavior:none}
+canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+button{color:white;display:flex;align-items:center;justify-content:center;cursor:pointer;font:inherit;padding:0;border:var(--rim) solid var(--ink);background:var(--green);box-shadow:inset 0 3px 0 #ffffff80,inset 0 -3px 0 #14223629,0 var(--lift) 0 var(--shadow),0 calc(var(--lift) + var(--rim)) 0 var(--ink),0 calc(var(--lift) + .8vmin) 1.15vmin #25344449;transition:transform .08s;line-height:1;outline-offset:8px}
+button:active,button.down{transform:translateY(var(--lift));box-shadow:inset 0 3px 0 #1113,0 3px 0 var(--ink);filter:brightness(.93)}
+svg{width:60%;height:60%;stroke-linecap:round;stroke-linejoin:round;fill:currentColor;pointer-events:none}
+#exit,#sound{position:absolute;top:max(var(--edge),env(safe-area-inset-top));width:var(--size);height:var(--size);border-radius:29%;z-index:5;--lift:clamp(2px,.4vmin,5px);--rim:clamp(2px,.415vmin,5px)}
+#exit{right:max(var(--edge),env(safe-area-inset-right));background:linear-gradient(#ff6755,#f22f32 62%);--shadow:#ab242b}
+#sound{left:max(var(--edge),env(safe-area-inset-left));background:linear-gradient(#496581,#273f59);--shadow:#1a293c}
+#volume{position:absolute;top:max(var(--edge),env(safe-area-inset-top));left:calc(max(var(--edge),env(safe-area-inset-left)) + var(--size) + 1.35vmin);height:var(--size);width:clamp(155px,26vmin,282px);background:#243a50;border:var(--rim) solid var(--ink);display:flex;align-items:center;padding:0 2vmin;z-index:6;border-radius:calc(var(--size)*.32)}
+#gain{width:100%;margin:0;accent-color:#a7f74c;height:90%;cursor:pointer;touch-action:pan-x}
+#menu{position:absolute;width:44%;left:3.3%;top:50%;transform:translateY(-49%);display:flex;align-items:center;flex-direction:column;pointer-events:none}
+h1{font-size:min(8.65vw,14.2vh);margin:0;letter-spacing:-.043em;line-height:1.04;transform:rotate(-5deg) skew(-7deg);color:#fff7d9;text-align:center;filter:drop-shadow(.02em .064em 0 #101d2d) drop-shadow(.02em .044em 0 #121e2f) drop-shadow(0 .075em .04em #482e2444)}
+h1 span{display:block;position:relative;-webkit-text-stroke:.109em var(--ink);paint-order:stroke fill;white-space:nowrap}
+h1 span:after{position:absolute;inset:0;content:attr(data-t);-webkit-text-stroke:0;color:transparent;background:linear-gradient(#fff 8%,#fff5d0 65%,#f2d594 100%);-webkit-background-clip:text;background-clip:text}
+h1 .yellow{font-size:1.14em;color:#ffb510;line-height:.98}
+h1 .yellow:after{background-image:linear-gradient(#fff578 0%,#ffda32 38%,#ffbc0e 57%,#ff8b16 96%)}
+#start{pointer-events:auto;font-size:min(4vw,6.7vh);width:7.25em;height:1.98em;margin-top:min(4.1vw,8.6vh);border-radius:.5em;gap:.32em;letter-spacing:.015em;text-shadow:0 .074em #17711e;--rim:clamp(3px,.62vmin,7px)}
+#start svg{width:.81em;height:.87em;filter:drop-shadow(0 .079em #17711e)}
+#hud{position:absolute;inset:0;pointer-events:none}
+.pedal{position:absolute;bottom:max(5.5vmin,env(safe-area-inset-bottom));width:clamp(103px,22vmin,208px);height:clamp(87px,19.5vmin,190px);border-radius:26%;flex-direction:column;pointer-events:auto;gap:.55vmin;font-size:clamp(19px,3.5vmin,40px);text-shadow:0 .3vmin #164e2d88;letter-spacing:.02em}
+.pedal svg{height:51%;filter:drop-shadow(0 .42vmin #0003)}
+#go{left:max(4.4vmin,env(safe-area-inset-left))}
+#back{right:max(4.4vmin,env(safe-area-inset-right));background:linear-gradient(#ffbd43,#ff9627 48%,#ff7b13 49%,#f57711 99%);--shadow:#b54b12}
+#blade{right:max(4.4vmin,env(safe-area-inset-right));top:43%;bottom:auto;height:clamp(72px,17.4vmin,170px);font-size:clamp(16px,2.88vmin,34px);background:linear-gradient(#61d7ff,#20aaee 48%,#148cdb 49%,#137fc8);--shadow:#12538e;text-shadow:0 .29vmin #124980}
+#blade[aria-pressed=true]{background:linear-gradient(#ffe97d,#ffd43e 48%,#ffbf1e 49%,#f8ae10);--shadow:#b97416;color:var(--ink);text-shadow:0 .22vmin #fff7}
+#blade svg{width:77%;height:55%}
+#blade[aria-pressed=true] .liftArrow{transform:translate(0,49px) scale(1,-1)}
+#blade .liftArrow{transition:transform .16s ease}
+@media(max-height:395px){#blade{top:38%;height:clamp(54px,19vh,75px)}.pedal{width:clamp(82px,26vh,103px);height:clamp(60px,22vh,87px)}}
+@media(max-width:440px) and (orientation:portrait){#blade{top:51%;right:3.25vmin;width:clamp(78px,22vmin,103px);height:clamp(65px,18vmin,87px)}}
+#hint{position:absolute;top:6%;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:1.45vmin;background:#17283adb;padding:.7em 1.23em;border-radius:1.2em;line-height:1;font-size:clamp(13px,2.4vmin,24px);transition:opacity .4s;white-space:nowrap}
+#hint svg{width:2.6em;height:1.65em;animation:tilt 2.4s ease-in-out infinite}
+@keyframes tilt{0%,100%{transform:rotate(-19deg)}50%{transform:rotate(19deg)}}
+#status{position:absolute;inset:0;display:grid;place-content:center;background:#243a50;color:#fff;font-size:clamp(18px,4vw,36px);text-align:center;padding:10%;z-index:2}
+[hidden]{display:none!important}
+@media (max-aspect-ratio:1/1){#menu{top:12%;width:100%;left:0;transform:none}h1{font-size:min(11.9vw,8.3vh)}#start{margin-top:4.7vh;font-size:min(6vw,4.2vh)}#hint{top:16%}}
+@media (prefers-reduced-motion:reduce){#hint svg{animation:none}}
+#loading{display:grid;place-items:center;position:absolute;inset:0;background:linear-gradient(#55bcf6 0%,#a9e3ff 70%,#ffe4ab 100%);z-index:3;pointer-events:none}
+#loading div{display:grid;justify-items:center;gap:2vmin;color:var(--ink);font-size:clamp(20px,4vmin,44px)}
+#loading div:after{content:'';display:block;width:8em;height:.47em;background:repeating-linear-gradient(-55deg,#ffc12b 0 .45em,#25374a .45em .9em);border:.11em solid var(--ink);border-radius:.15em}
+</style></head>
+<body>
+<canvas id="view" aria-label="Quarry and bulldozer"></canvas>
+<div id="loading" role="status"><div>LOADING</div></div>
+<main id="menu"><h1><span data-t="QUARRY">QUARRY</span><span class="yellow" data-t="DOZER">DOZER</span></h1>
+<button id="start" aria-label="Start"><svg viewBox="0 0 32 36"><path d="M4 5Q4 0 9 2L30 15Q34 18 30 21L9 34Q4 36 4 31Z"/></svg>START</button></main>
+<div id="hud" hidden>
+<button class="pedal" id="go" aria-label="Forward"><svg viewBox="0 0 72 64"><path d="M32 4Q36 0 40 4L69 31Q73 37 65 37H50V58Q50 62 45 62H27Q22 62 22 58V37H7Q0 37 3 31Z"/></svg>GO</button>
+<button class="pedal" id="back" aria-label="Reverse"><svg viewBox="0 0 72 64"><path transform="rotate(180 36 32)" d="M32 4Q36 0 40 4L69 31Q73 37 65 37H50V58Q50 62 45 62H27Q22 62 22 58V37H7Q0 37 3 31Z"/></svg>BACK</button>
+<button class="pedal" id="blade" aria-label="Lower blade" aria-pressed="false" aria-keyshortcuts="Space">
+<svg viewBox="0 0 96 54" aria-hidden="true">
+<path class="liftArrow" d="M12 5Q12 2 15 2H23Q26 2 26 5V26H35Q39 26 37 30L21 47Q19 49 17 47L1 30Q-1 26 3 26H12Z"/>
+<path fill="#fcb51b" stroke="#1b3043" stroke-width="3" d="M44 9L86 4L94 39L47 48Q40 31 44 9Z"/>
+<path fill="#ffe781" d="M46 11L85 6L86 12L47 17Z"/>
+<path stroke="#1b3043" stroke-width="3" fill="#d0e0e9" d="M43 40L93 32L94 41L45 51Z"/>
+<path stroke="#1b3043" stroke-width="2.5" fill="#e7830c" d="M44 9L51 13L55 38L44 40Q40 24 44 9Z"/>
+<g fill="#4a6074"><circle cx="55" cy="44" r="1.8"/><circle cx="70" cy="41" r="1.8"/><circle cx="85" cy="38" r="1.8"/></g>
+</svg><span id="bladeLabel">LOWER</span></button>
+<div id="hint"><svg viewBox="0 0 60 36" stroke="white" fill="none" style="fill:none" stroke-width="3.5"><rect x="11" y="5" width="38" height="26" rx="4"/><path d="M43 16v4M5 10 1 18l4 8M55 10l4 8-4 8"/></svg><span id="hintText">TILT TO STEER</span></div></div>
+<div id="status" hidden></div>
+<button id="sound" aria-label="Volume" aria-expanded="false"><svg viewBox="0 0 40 40"><path d="M3 14H10L21 5V35L10 26H3Z" stroke="white" stroke-width="2.5"/><path id="waves" d="M27 13Q34 20 27 27M32 7Q44 20 32 33" stroke="white" stroke-width="3.6" fill="none"/></svg></button>
+<div id="volume" hidden><input id="gain" aria-label="Sound volume" type="range" min="0" max="100" value="34"></div>
+<button id="exit" aria-label="Exit game"><svg viewBox="0 0 40 40"><path d="m8 8 24 24M8 32 32 8" stroke="white" stroke-width="8"/></svg></button>
+<script>GAMECODE</script></body></html>
+
