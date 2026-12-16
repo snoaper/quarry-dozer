@@ -2,6 +2,8 @@
 
 # Quarry Dozer
 
+Quarry Dozer is an open-source game for Android tablets and browsers, released under the [MIT license](LICENSE).
+
 Drive a tracked bulldozer around a 300 × 300 metre quarry. Tilt the tablet to steer, lower the blade to shift dirt and loose rocks, or take the tracks for a splash through the pond. There are no timers or levels. The dozer can climb the piles you make.
 
 **[Download the Android app](https://github.com/snoaper/quarry-dozer/releases/download/v1.2.0/Quarry-Dozer.apk)** · [Download the standalone browser game](https://github.com/snoaper/quarry-dozer/releases/download/v1.2.0/Quarry-Dozer.html) · [Release notes and checksums](https://github.com/snoaper/quarry-dozer/releases/tag/v1.2.0)
@@ -61,3 +63,9 @@ The icon assets are included and need no extra setup. To regenerate them after c
 - src/world.ts and src/debris.ts build the quarry and movable objects.
 - src/main.ts, src/index.html and src/sound.ts handle the camera, game controls, effects and audio.
 - android contains the offline activity, manifest and launcher icon.
+
+## License
+
+The [MIT license](LICENSE) covers the original game code, 3D models, audio and artwork, including version 1.2. Keep the copyright and permission notice with copies of the game.
+
+The game bundles [Three.js](https://github.com/mrdoob/three.js) under the MIT license and [Bungee](https://github.com/djrrb/Bungee) under the SIL Open Font License 1.1. Their [original notices](THIRD_PARTY_NOTICES.txt) are also included in the offline HTML and the Android app.

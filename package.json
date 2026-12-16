@@ -1,6 +1,7 @@
 {
   "name": "quarry-dozer",
   "version": "1.2.0",
+  "license": "MIT",
   "description": "Offline Three.js quarry driving game",
   "scripts": {
     "test": "node test.mjs",
