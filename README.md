@@ -69,3 +69,9 @@ The icon assets are included and need no extra setup. To regenerate them after c
 The [MIT license](LICENSE) covers the original game code, 3D models, audio and artwork, including version 1.2. Keep the copyright and permission notice with copies of the game.
 
 The game bundles [Three.js](https://github.com/mrdoob/three.js) under the MIT license and [Bungee](https://github.com/djrrb/Bungee) under the SIL Open Font License 1.1. Their [original notices](THIRD_PARTY_NOTICES.txt) are also included in the offline HTML and the Android app.
+
+## Project governance
+
+[Chris Pearson (@snoaper)](https://github.com/snoaper) is the sole maintainer of this official repository. He sets the project's direction, decides which contributions to merge, appoints maintainers and publishes official releases.
+
+Community contributions are welcome. You can fork this project, maintain your own version and share it under the [MIT License](LICENSE). Independent forks are unofficial unless Chris explicitly endorses them.
